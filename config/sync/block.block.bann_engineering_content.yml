@@ -1,0 +1,22 @@
+uuid: 62afe71d-9268-43c5-b86d-1a44a1c0d7ee
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bann_engineering
+_core:
+  default_config_hash: XlFxghwK9e47IYOnsccDW65iVh9Zs7LXoR991-HKL3E
+id: bann_engineering_content
+theme: bann_engineering
+region: content
+weight: -5
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

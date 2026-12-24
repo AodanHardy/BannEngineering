@@ -1,0 +1,22 @@
+uuid: 197a83be-3ade-4083-ab9d-d5002e6f434a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bann_engineering
+_core:
+  default_config_hash: LLaynA_1DKwEXFI-C3kj1abS3jCNnuHAolnCzBE0n_A
+id: bann_engineering_messages
+theme: bann_engineering
+region: header
+weight: -3
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

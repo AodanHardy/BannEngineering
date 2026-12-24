@@ -1,0 +1,171 @@
+/**
+ * @file theme.css
+ * shadcn/ui-compatible theme variables for BannMercury.
+ *
+ * You can customize these values without rebuilding the compiled CSS.
+ * Tools like https://tweakcn.com can help generate these values. Copy this
+ * file to your web root, so it sits next to index.php, and clear Drupal's
+ * cache. Then, any changes you make in this file should be reflected right away.
+ */
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.13 0.043 265.132);
+  --card: oklch(0.967 0.003 264.542);
+  --card-foreground: oklch(0.21 0.032 264.665);
+  --primary: oklch(0.547 0.246 262.866);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9219 0 0);
+  --secondary-foreground: oklch(0.28 0.041 260.329);
+  --muted: oklch(0.967 0.003 264.542);
+  --muted-foreground: oklch(0.13 0.043 265.132);
+  --accent: oklch(0.932 0.032 255.585);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.872 0.009 258.338);
+  --input: oklch(0.872 0.009 258.338);
+  --ring: oklch(0.547 0.246 262.866);
+  --font-sans: "Outfit", "Helvetica Neue", Arial, Helvetica, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "Fira Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  --font-body: "Inter", Arial, Helvetica, sans-serif;
+  --radius: 0.5rem;
+  --shadow-x: 0;
+  --shadow-y: 1px;
+  --shadow-blur: 3px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.1;
+  --shadow-color: oklch(0 0 0);
+  --shadow-2xs: 0 1px 3px 1px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 1px hsl(0 0% 0% / 0.05), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow-sm: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+  --shadow: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 4px 6px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 8px 10px -2px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 12px 14px -3px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0 1px 3px 1px hsl(0 0% 0% / 0.1), 0 16px 18px -3px hsl(0 0% 0% / 0.1);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Set navbar height for hero billboard overlay */
+  --navbar-height: calc(var(--spacing) * 15);
+
+  @media (min-width: 768px) {
+    --navbar-height: calc(var(--spacing) * 18);
+  }
+}
+
+.dark {
+  --background: oklch(0.13 0.043 265.132);
+  --foreground: oklch(1 0 89.876);
+  --card: oklch(0.208 0.042 266.359);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.547 0.246 262.866);
+  --primary-foreground: var(--foreground);
+  --secondary: oklch(0.704 0.04 256.993);
+  --secondary-foreground: oklch(0.13 0.043 265.132);
+  --muted: oklch(0.28 0.041 260.329);
+  --muted-foreground: oklch(0.967 0.003 264.542);
+  --accent: oklch(0.932 0.032 255.585);
+  --accent-foreground: oklch(0.13 0.043 265.132);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.373 0.031 259.733);
+  --input: oklch(0.373 0.031 259.733);
+  --ring: oklch(0.623 0.214 259.815);
+  --font-sans: "Outfit", "Helvetica Neue", Arial, Helvetica, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "Fira Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  --radius: 0.5rem;
+  --shadow-x: 0;
+  --shadow-y: 1px;
+  --shadow-blur: 3px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.1;
+  --shadow-color: oklch(0 0 0);
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 12px 14px -1px hsl(0 0% 0% / 0.1);
+}
+
+.region-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  background: #fff;
+  color: #171717;
+}
+
+.site-branding {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-branding .branding {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.site-branding .branding img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site-branding__name {
+  min-width: 0;
+  max-width: 16.2rem;
+  font-family: var(--font-sans);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.region-header nav ul {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 1rem;
+}
+
+.region-header nav a {
+  color: #555;
+  font-size: 1.8rem;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.region-header nav li {
+  background: transparent;
+}
+
+.region-header nav .is-active-trail > a,
+.region-header nav a:hover,
+.region-header nav a:focus-visible {
+  background: transparent;
+  color: #555;
+  text-decoration: underline;
+}
+
+@media (max-width: 47.99rem) {
+  .region-header {
+    flex-wrap: wrap;
+  }
+
+  .region-header nav ul {
+    justify-content: flex-start;
+  }
+}

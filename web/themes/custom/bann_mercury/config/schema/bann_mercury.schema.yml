@@ -1,0 +1,13 @@
+bann_mercury.settings:
+  type: theme_settings
+  label: "BannMercury settings"
+  mapping:
+    scheme:
+      type: string
+      label: Color scheme
+      constraints:
+        Choice:
+          choices:
+            # @see \Drupal\bann_mercury\Hook\ThemeHooks::themeSettingsFormAlter()
+            - light
+            - dark

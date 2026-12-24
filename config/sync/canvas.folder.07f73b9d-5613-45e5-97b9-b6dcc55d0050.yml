@@ -1,0 +1,43 @@
+uuid: 07f73b9d-5613-45e5-97b9-b6dcc55d0050
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.marker.empty_slot
+    - canvas.component.marker.page_content
+    - canvas.component.sdc.navigation.message
+    - canvas.component.sdc.navigation.title
+    - canvas.component.sdc.radix.badge
+    - canvas.component.sdc.radix.close-button
+    - canvas.component.sdc.radix.collapse
+    - canvas.component.sdc.radix.field
+    - canvas.component.sdc.radix.figure
+    - canvas.component.sdc.radix.html
+    - canvas.component.sdc.radix.page-navigation
+    - canvas.component.sdc.radix.progress
+    - canvas.component.sdc.radix.select
+    - canvas.component.sdc.radix.textarea
+    - canvas.component.sdc.radix.views-view
+    - canvas.component.sdc.radix.views-view--grid
+    - canvas.component.sdc.radix.views-view--unformatted
+name: Other
+configEntityTypeId: component
+weight: 0
+items:
+  - marker.empty_slot
+  - marker.page_content
+  - sdc.navigation.message
+  - sdc.navigation.title
+  - sdc.radix.badge
+  - sdc.radix.close-button
+  - sdc.radix.collapse
+  - sdc.radix.field
+  - sdc.radix.figure
+  - sdc.radix.html
+  - sdc.radix.page-navigation
+  - sdc.radix.progress
+  - sdc.radix.select
+  - sdc.radix.textarea
+  - sdc.radix.views-view
+  - sdc.radix.views-view--grid
+  - sdc.radix.views-view--unformatted

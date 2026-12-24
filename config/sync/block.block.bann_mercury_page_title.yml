@@ -1,0 +1,20 @@
+uuid: 62ca0f38-197a-4d93-8ba7-6bb25413a58f
+langcode: en
+status: false
+dependencies:
+  theme:
+    - bann_mercury
+_core:
+  default_config_hash: sqpkk5AZrZc5PKeXGsc33fAOA5iFhtAnjsRfj7c3OxI
+id: bann_mercury_page_title
+theme: bann_mercury
+region: header
+weight: -2
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

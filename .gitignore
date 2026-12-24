@@ -1,0 +1,35 @@
+cat > .gitignore <<'EOF'
+# Composer-managed dependencies
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal uploads and generated files
+/web/sites/*/files/
+/web/sites/*/private/
+
+# Local Drupal settings
+/web/sites/*/settings.php
+/web/sites/*/settings.local.php
+/web/sites/*/settings.ddev.php
+/web/sites/*/services.local.yml
+
+# Frontend dependencies
+node_modules/
+
+# Local environment and credentials
+.env
+.env.local
+.env.*.local
+auth.json
+
+# Database exports
+*.sql
+*.sql.gz
+
+# macOS
+.DS_Store
+EOF

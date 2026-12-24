@@ -1,0 +1,22 @@
+uuid: bcd07836-86ce-4a05-a142-dae5ee5e4a36
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bann_engineering
+_core:
+  default_config_hash: AgHHLKht5QETM8qDI15Zy2MIuqh9G9g5sZPw63HkM6M
+id: bann_engineering_breadcrumbs
+theme: bann_engineering
+region: header
+weight: -5
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

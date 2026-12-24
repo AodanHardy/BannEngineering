@@ -1,0 +1,20 @@
+uuid: 1817cecf-866f-4180-9e1a-a01de99d39be
+langcode: en
+status: false
+dependencies:
+  theme:
+    - bann_mercury
+_core:
+  default_config_hash: Uh5b8VS3Dymx3MczTa1eT_F_5ZDEfhmYrQr8JeyUrq4
+id: bann_mercury_local_actions
+theme: bann_mercury
+region: header
+weight: -4
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

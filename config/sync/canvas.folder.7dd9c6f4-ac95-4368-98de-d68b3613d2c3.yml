@@ -1,0 +1,19 @@
+uuid: 7dd9c6f4-ac95-4368-98de-d68b3613d2c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.bann_mercury.card
+    - canvas.component.sdc.bann_mercury.card-icon
+    - canvas.component.sdc.bann_mercury.card-logo
+    - canvas.component.sdc.bann_mercury.card-pricing
+    - canvas.component.sdc.bann_mercury.card-testimonial
+name: Card
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.bann_mercury.card
+  - sdc.bann_mercury.card-icon
+  - sdc.bann_mercury.card-logo
+  - sdc.bann_mercury.card-pricing
+  - sdc.bann_mercury.card-testimonial

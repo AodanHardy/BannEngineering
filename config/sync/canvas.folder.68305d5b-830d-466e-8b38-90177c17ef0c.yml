@@ -1,0 +1,27 @@
+uuid: 68305d5b-830d-466e-8b38-90177c17ef0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.bann_mercury.anchor
+    - canvas.component.sdc.bann_mercury.badge
+    - canvas.component.sdc.bann_mercury.blockquote
+    - canvas.component.sdc.bann_mercury.button
+    - canvas.component.sdc.bann_mercury.heading
+    - canvas.component.sdc.bann_mercury.icon
+    - canvas.component.sdc.bann_mercury.image
+    - canvas.component.sdc.bann_mercury.text
+    - canvas.component.sdc.bann_mercury.video
+name: Base
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.bann_mercury.anchor
+  - sdc.bann_mercury.badge
+  - sdc.bann_mercury.blockquote
+  - sdc.bann_mercury.button
+  - sdc.bann_mercury.heading
+  - sdc.bann_mercury.icon
+  - sdc.bann_mercury.image
+  - sdc.bann_mercury.text
+  - sdc.bann_mercury.video

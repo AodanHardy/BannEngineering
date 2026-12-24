@@ -1,0 +1,5 @@
+# Schema for the configuration files of the bann_engineering theme.
+
+bann_engineering.settings:
+  type: theme_settings
+  label: 'bann_engineering settings'

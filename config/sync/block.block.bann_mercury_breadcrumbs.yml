@@ -1,0 +1,22 @@
+uuid: 34137d36-1aba-4b0e-9717-14639f9707f4
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - bann_mercury
+_core:
+  default_config_hash: AgHHLKht5QETM8qDI15Zy2MIuqh9G9g5sZPw63HkM6M
+id: bann_mercury_breadcrumbs
+theme: bann_mercury
+region: header
+weight: -5
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

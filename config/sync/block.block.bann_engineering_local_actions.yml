@@ -1,0 +1,20 @@
+uuid: 1f662f68-b502-4402-b4cc-6835cb2e74ef
+langcode: en
+status: true
+dependencies:
+  theme:
+    - bann_engineering
+_core:
+  default_config_hash: Uh5b8VS3Dymx3MczTa1eT_F_5ZDEfhmYrQr8JeyUrq4
+id: bann_engineering_local_actions
+theme: bann_engineering
+region: header
+weight: -4
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

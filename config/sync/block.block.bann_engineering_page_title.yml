@@ -1,0 +1,20 @@
+uuid: ae3e65b2-76f6-47ce-8e27-75953b63c817
+langcode: en
+status: true
+dependencies:
+  theme:
+    - bann_engineering
+_core:
+  default_config_hash: sqpkk5AZrZc5PKeXGsc33fAOA5iFhtAnjsRfj7c3OxI
+id: bann_engineering_page_title
+theme: bann_engineering
+region: header
+weight: -2
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

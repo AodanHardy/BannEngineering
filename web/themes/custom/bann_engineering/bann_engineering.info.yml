@@ -1,0 +1,26 @@
+name: bann_engineering
+description: "bann_engineering theme based on <a href='https://www.drupal.org/project/radix' target='_blank'>Radix 6.x</a> and Bootstrap 5.x"
+screenshot: screenshot.png
+'alt text': 'bann_engineering theme screenshot'
+core_version_requirement: ^11
+engine: twig
+type: theme
+'base theme': radix
+'interface translation project': bann_engineering
+'interface translation server pattern': themes/custom/bann_engineering/translations/%language.po
+regions:
+  navbar_branding: 'Navbar branding'
+  navbar_left: 'Navbar left'
+  navbar_right: 'Navbar right'
+  header: Header
+  content: Content
+  page_bottom: 'Page bottom'
+  footer: Footer
+libraries:
+  - bann_engineering/style
+ckeditor5-stylesheets:
+  - build/css/main.style.css
+version: 6.0.11
+project: radix
+datestamp: 1797509340
+generator: 'radix_starterkit:6.0.11'

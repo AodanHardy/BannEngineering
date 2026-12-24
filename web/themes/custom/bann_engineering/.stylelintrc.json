@@ -1,0 +1,63 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "defaultSeverity": "warning",
+  "rules": {
+    "alpha-value-notation": "number",
+    "color-function-notation": "legacy",
+    "at-rule-empty-line-before": null,
+    "property-no-vendor-prefix": null,
+    "scss/at-mixin-argumentless-call-parentheses": "always",
+    "color-hex-length": "short",
+    "comment-empty-line-before": [
+      "always",
+      {
+        "except": ["first-nested"],
+        "ignore": ["stylelint-commands"]
+      }
+    ],
+    "comment-whitespace-inside": "always",
+    "custom-property-empty-line-before": [
+      "always",
+      {
+        "except": ["after-custom-property", "first-nested"],
+        "ignore": ["after-comment", "inside-single-line-block"]
+      }
+    ],
+    "declaration-block-single-line-max-declarations": 1,
+    "declaration-empty-line-before": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "function-name-case": "lower",
+    "function-url-quotes": null,
+    "media-feature-name-no-unknown": [
+      true,
+      {
+        "ignoreMediaFeatureNames": ["prefers-reduced-motion"]
+      }
+    ],
+    "media-feature-name-no-vendor-prefix": null,
+    "media-feature-range-notation": "prefix",
+    "scss/dollar-variable-empty-line-before": null,
+    "scss/at-extend-no-missing-placeholder": null,
+    "scss/double-slash-comment-empty-line-before": null,
+    "scss/dollar-variable-pattern": null,
+    "scss/at-mixin-pattern": null,
+    "number-max-precision": 5,
+    "no-descending-specificity": null,
+    "no-duplicate-selectors": null,
+    "no-unknown-animations": true,
+    "selector-pseudo-element-colon-notation": "single",
+    "selector-type-case": "lower",
+    "selector-no-vendor-prefix": null,
+    "selector-class-pattern": null,
+    "import-notation": "string",
+    "length-zero-no-unit": true,
+    "hue-degree-notation": "number",
+    "rule-empty-line-before": [
+      "always-multi-line",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment"]
+      }
+    ]
+  }
+}

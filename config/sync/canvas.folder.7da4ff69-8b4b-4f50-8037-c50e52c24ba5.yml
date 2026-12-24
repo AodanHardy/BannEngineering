@@ -1,0 +1,23 @@
+uuid: 7da4ff69-8b4b-4f50-8037-c50e52c24ba5
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.bann_mercury.accordion
+    - canvas.component.sdc.bann_mercury.accordion-container
+    - canvas.component.sdc.bann_mercury.footer
+    - canvas.component.sdc.bann_mercury.grid
+    - canvas.component.sdc.bann_mercury.group
+    - canvas.component.sdc.bann_mercury.navbar
+    - canvas.component.sdc.bann_mercury.section
+name: Layout
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.bann_mercury.accordion
+  - sdc.bann_mercury.accordion-container
+  - sdc.bann_mercury.footer
+  - sdc.bann_mercury.grid
+  - sdc.bann_mercury.group
+  - sdc.bann_mercury.navbar
+  - sdc.bann_mercury.section

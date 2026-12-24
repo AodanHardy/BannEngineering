@@ -1,0 +1,28 @@
+uuid: d97f30b4-4064-4628-805b-64479645becf
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - user
+  theme:
+    - radix
+_core:
+  default_config_hash: xFixX0wiR3VpkcoqJjQQUyPROllV9BdRJ8AEUHcpY7Q
+id: radix_login
+theme: radix
+region: content
+weight: 10
+provider: null
+plugin: user_login_block
+settings:
+  id: user_login_block
+  label: 'User login'
+  label_display: '0'
+  provider: user
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "/user\r\n/user/*"

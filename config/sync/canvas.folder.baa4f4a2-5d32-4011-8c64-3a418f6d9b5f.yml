@@ -1,0 +1,15 @@
+uuid: baa4f4a2-5d32-4011-8c64-3a418f6d9b5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.bann_mercury.cta
+    - canvas.component.sdc.bann_mercury.hero-billboard
+    - canvas.component.sdc.bann_mercury.hero-side-by-side
+name: Hero
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.bann_mercury.cta
+  - sdc.bann_mercury.hero-billboard
+  - sdc.bann_mercury.hero-side-by-side

@@ -1,0 +1,22 @@
+uuid: 9ce97e85-6923-4fa5-840d-f63e86471e3d
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bann_mercury
+_core:
+  default_config_hash: XlFxghwK9e47IYOnsccDW65iVh9Zs7LXoR991-HKL3E
+id: bann_mercury_content
+theme: bann_mercury
+region: content
+weight: -5
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

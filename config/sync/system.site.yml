@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: en
+uuid: cf0cb01b-525d-447c-8534-6cf85147463b
+name: 'Bann Engineering Network'
+mail: admin@example.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /home
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

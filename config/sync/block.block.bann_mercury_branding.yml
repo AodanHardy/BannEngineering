@@ -1,0 +1,25 @@
+uuid: 5e5bd666-f29e-4dae-b86a-c543e66d90dc
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bann_mercury
+_core:
+  default_config_hash: rDyAyA6XubWl2wXr1yO2RhmvYqnRikB3UfOS75kaNjY
+id: bann_mercury_branding
+theme: bann_mercury
+region: header
+weight: -10
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

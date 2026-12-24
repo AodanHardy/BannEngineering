@@ -1,0 +1,25 @@
+uuid: 255922a8-cc89-425e-b45e-46ff8614177d
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bann_engineering
+_core:
+  default_config_hash: rDyAyA6XubWl2wXr1yO2RhmvYqnRikB3UfOS75kaNjY
+id: bann_engineering_branding
+theme: bann_engineering
+region: navbar_branding
+weight: -1
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }
