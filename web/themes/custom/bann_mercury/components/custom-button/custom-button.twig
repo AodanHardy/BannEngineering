@@ -1,0 +1,45 @@
+{% set button_variants =
+  html_cva(
+    base: [
+      'inline-flex w-fit shrink-0 items-center justify-center rounded-lg leading-tight font-medium no-underline',
+      'transition duration-300 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+      'disabled:cursor-not-allowed'
+    ],
+    variants: {
+      size: {
+        small: 'px-4 py-2 text-sm xl:py-2.5 xl:text-md',
+        medium: 'px-5 py-2 text-md xl:py-3 xl:text-lg',
+        large: 'px-6 py-3 text-lg xl:py-3.5 xl:text-xl'
+      },
+      variant: {
+        primary: 'bg-primary text-primary-foreground',
+        secondary: 'bg-accent text-accent-foreground',
+        'secondary-solid': 'bg-secondary text-secondary-foreground',
+        'primary-inverted': 'bg-primary-foreground text-primary',
+        'secondary-inverted': 'border border-accent bg-accent-foreground text-accent'
+      }
+    }
+  )
+%}
+
+{% set button_styles = [] %}
+{% set button_background = background_color.cssColorValue|default(background_color|default('')) %}
+{% set button_text = text_color.cssColorValue|default(text_color|default('')) %}
+{% if button_background is not empty %}
+  {% set button_styles = button_styles|merge(['background-color: ' ~ button_background ~ ';']) %}
+{% endif %}
+{% if button_text is not empty %}
+  {% set button_styles = button_styles|merge(['color: ' ~ button_text ~ ';']) %}
+{% endif %}
+{% set button_classes =
+  button_variants.apply({
+    size: size|default('medium'),
+    variant: variant|default('secondary-solid')
+  })
+%}
+
+{% if href is not empty %}
+  <a href="{{ href }}" class="{{ button_classes }} hover:brightness-90" style="{{ button_styles|join(' ') }}">{{ label|default('Button label') }}</a>
+{% else %}
+  <button type="button" class="{{ button_classes }}" style="{{ button_styles|join(' ') }}" disabled>{{ label|default('Button label') }}</button>
+{% endif %}

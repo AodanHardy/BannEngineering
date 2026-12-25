@@ -1,0 +1,16 @@
+uuid: 2816a51f-cb61-4e58-84fe-73374d92d8f6
+langcode: en
+status: true
+dependencies: {  }
+name: Primary
+cssVariable: '--primary'
+value:
+  colorSpace: srgb
+  components:
+    - 0.03137254901960784
+    - 0.4980392156862745
+    - 0.5019607843137255
+  alpha: null
+  hex: '#087f80'
+displayFormat: rgb
+weight: 0

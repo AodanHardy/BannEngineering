@@ -1,0 +1,57 @@
+$schema: "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Custom button
+description: A link styled as a button with individually configurable colors.
+group: Base
+status: stable
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: Label
+      examples:
+        - Button label
+    href:
+      type: string
+      title: Link
+      description: Add a link to enable the button.
+      format: uri-reference
+    size:
+      type: string
+      title: Button size
+      enum: [small, medium, large]
+      meta:enum:
+        small: Small
+        medium: Medium
+        large: Large
+      default: medium
+      examples:
+        - medium
+    variant:
+      type: string
+      title: Default style
+      description: Used when no custom colors are selected.
+      enum: [primary, secondary, secondary-solid, primary-inverted, secondary-inverted]
+      meta:enum:
+        primary: Primary
+        secondary: Secondary
+        secondary-solid: Secondary solid
+        primary-inverted: Primary inverted
+        secondary-inverted: Secondary inverted
+      default: secondary-solid
+      examples:
+        - secondary-solid
+    background_color:
+      type: string
+      title: Background color
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
+      examples:
+        - "#087f80"
+    text_color:
+      type: string
+      title: Text color
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
+      examples:
+        - "#ffffff"

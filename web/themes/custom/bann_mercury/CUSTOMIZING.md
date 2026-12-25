@@ -29,6 +29,10 @@ Finally, clear Drupal's cache (via the UI, or `drush cache:rebuild`).
 
 BannMercury uses [single-directory components](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components) and comes with a variety of commonly used components. You can add new components and modify existing ones, but be sure to rebuild the CSS when you make changes.
 
+The CTA banner component provides a heading, text and a button. Configure its colors, button text, link and size in the component settings. The button is visible but disabled until a link is provided. On smaller screens it sits below the text.
+
+The banner uses the reusable Custom button component, which is also available on its own. Both components offer Canvas color pickers for individual colors or Brand Kit colors. The existing Button component also offers background and text color pickers. Custom colors override the selected presets. Choose text and background colors with sufficient contrast.
+
 ## Building CSS
 
 BannMercury uses [Tailwind](https://tailwindcss.com) to simplify styling by using classes to compose designs directly in the markup.

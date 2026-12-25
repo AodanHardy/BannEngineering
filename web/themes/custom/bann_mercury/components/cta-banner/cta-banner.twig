@@ -1,0 +1,71 @@
+{% set banner_variants =
+  html_cva(
+    base: ['flex flex-col gap-6 rounded-lg p-6 md:flex-row md:items-center md:justify-between md:p-8'],
+    variants: {
+      backgroundColor: {
+        muted: 'bg-muted text-muted-foreground',
+        primary: 'bg-primary text-primary-foreground',
+        secondary: 'bg-secondary text-secondary-foreground',
+        accent: 'bg-accent text-accent-foreground',
+        inverted: 'bg-foreground text-background',
+        transparent: 'bg-transparent text-foreground'
+      }
+    }
+  )
+%}
+
+{% set banner_styles = [] %}
+{% set banner_background = custom_background_color.cssColorValue|default(custom_background_color|default('')) %}
+{% set banner_text = custom_text_color.cssColorValue|default(custom_text_color|default('')) %}
+{% if banner_background is not empty %}
+  {% set banner_styles = banner_styles|merge(['background-color: ' ~ banner_background ~ ';']) %}
+{% endif %}
+{% if banner_text is not empty %}
+  {% set banner_styles = banner_styles|merge(['color: ' ~ banner_text ~ ';']) %}
+{% endif %}
+
+<section
+  class="{{
+  banner_variants.apply({
+    backgroundColor: background_color|default('muted')
+  })
+  }}"
+  style="{{ banner_styles|join(' ') }}"
+>
+  <div class="min-w-0">
+    {% if heading is not empty %}
+      {{
+        include(
+          'bann_mercury:heading',
+          {
+            heading_text: heading,
+            level: heading_level|default(2),
+            align: 'left',
+            text_color: 'default',
+            text_size: 'heading-responsive-3xl'
+          },
+          with_context: false
+        )
+      }}
+    {% endif %}
+    {% if text is not empty %}
+      <p class="mt-2 mb-0">
+        {{ text }}
+      </p>
+    {% endif %}
+  </div>
+  {{
+    include(
+      '@bann_mercury/components/custom-button/custom-button.twig',
+      {
+        label: button_label|default('Join now'),
+        href: button_url|default(''),
+        variant: button_variant|default('secondary-solid'),
+        size: button_size|default('medium'),
+        background_color: button_background_color|default(''),
+        text_color: button_text_color|default('')
+      },
+      with_context: false
+    )
+  }}
+</section>

@@ -1,0 +1,116 @@
+$schema: "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: CTA banner
+description: A compact banner with a heading, description and call to action.
+group: Content
+status: stable
+props:
+  type: object
+  properties:
+    heading:
+      type: string
+      title: Heading
+      examples:
+        - Join the network
+    heading_level:
+      type: number
+      title: Heading level
+      enum: [1, 2, 3, 4, 5, 6]
+      default: 2
+      examples:
+        - 2
+    text:
+      type: string
+      title: Text
+      examples:
+        - Connect with our network.
+    background_color:
+      type: string
+      title: Background color
+      enum:
+        - muted
+        - primary
+        - secondary
+        - accent
+        - inverted
+        - transparent
+      meta:enum:
+        muted: Muted
+        primary: Primary
+        secondary: Secondary
+        accent: Accent
+        inverted: Inverted
+        transparent: Transparent
+      default: muted
+      examples:
+        - muted
+    button_label:
+      type: string
+      title: Button label
+      examples:
+        - Join now
+    button_url:
+      type: string
+      title: Button link
+      description: Add a link to enable the button.
+      format: uri-reference
+    button_variant:
+      type: string
+      title: Button style
+      enum:
+        - primary
+        - secondary
+        - secondary-solid
+        - primary-inverted
+        - secondary-inverted
+      meta:enum:
+        primary: Primary
+        secondary: Secondary
+        secondary-solid: Secondary solid
+        primary-inverted: Primary inverted
+        secondary-inverted: Secondary inverted
+      default: secondary-solid
+      examples:
+        - secondary-solid
+    button_size:
+      type: string
+      title: Button size
+      enum:
+        - small
+        - medium
+        - large
+      meta:enum:
+        small: Small
+        medium: Medium
+        large: Large
+      default: medium
+      examples:
+        - medium
+    custom_background_color:
+      type: string
+      title: Custom banner background color
+      description: Overrides the background color preset.
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
+      examples:
+        - "#f1f1f1"
+    custom_text_color:
+      type: string
+      title: Custom banner text color
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
+      examples:
+        - "#171717"
+    button_background_color:
+      type: string
+      title: Button background color
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
+      examples:
+        - "#087f80"
+    button_text_color:
+      type: string
+      title: Button text color
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
+      examples:
+        - "#ffffff"

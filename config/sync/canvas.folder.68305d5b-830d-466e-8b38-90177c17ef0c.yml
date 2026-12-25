@@ -7,6 +7,7 @@ dependencies:
     - canvas.component.sdc.bann_mercury.badge
     - canvas.component.sdc.bann_mercury.blockquote
     - canvas.component.sdc.bann_mercury.button
+    - canvas.component.sdc.bann_mercury.custom-button
     - canvas.component.sdc.bann_mercury.heading
     - canvas.component.sdc.bann_mercury.icon
     - canvas.component.sdc.bann_mercury.image
@@ -20,6 +21,7 @@ items:
   - sdc.bann_mercury.badge
   - sdc.bann_mercury.blockquote
   - sdc.bann_mercury.button
+  - sdc.bann_mercury.custom-button
   - sdc.bann_mercury.heading
   - sdc.bann_mercury.icon
   - sdc.bann_mercury.image

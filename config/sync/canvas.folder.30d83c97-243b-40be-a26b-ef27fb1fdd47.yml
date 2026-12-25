@@ -1,0 +1,11 @@
+uuid: 30d83c97-243b-40be-a26b-ef27fb1fdd47
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.bann_mercury.cta-banner
+name: Content
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.bann_mercury.cta-banner

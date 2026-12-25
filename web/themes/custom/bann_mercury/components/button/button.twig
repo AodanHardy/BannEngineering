@@ -21,6 +21,7 @@
       variant: {
         primary: ['bg-primary text-primary-foreground duration-300 ease-in-out hover:bg-primary/85'],
         secondary: ['bg-accent text-accent-foreground duration-300 ease-in-out hover:bg-accent/80'],
+        'secondary-solid': ['bg-secondary text-secondary-foreground duration-300 ease-in-out hover:bg-secondary/85'],
         'primary-inverted': ['bg-primary-foreground text-primary duration-300 ease-in-out hover:text-primary/80'],
         'secondary-inverted': ['border border-accent bg-accent-foreground text-accent duration-300 ease-in-out hover:bg-accent-foreground/80']
       },
@@ -52,6 +53,16 @@
   {% set additional_classes = additional_classes|join(' ') %}
 {% endif %}
 
+{% set button_styles = [] %}
+{% set button_background = background_color.cssColorValue|default(background_color|default('')) %}
+{% set button_text = text_color.cssColorValue|default(text_color|default('')) %}
+{% if button_background is not empty %}
+  {% set button_styles = button_styles|merge(['background-color: ' ~ button_background ~ ';']) %}
+{% endif %}
+{% if button_text is not empty %}
+  {% set button_styles = button_styles|merge(['color: ' ~ button_text ~ ';']) %}
+{% endif %}
+
 {# If href is provided and button is not disabled, present a link; otherwise render a button #}
 {% set disabled_attr = is_disabled ? 'aria-disabled="true"' : '' %}
 {% set button_disabled_attr = is_disabled ? 'disabled' : '' %}
@@ -71,6 +82,7 @@
       additional_classes
     )
     }}"
+    style="{{ button_styles|join(' ') }}"
     {{ disabled_attr }}
   >
     {% if has_icon %}
@@ -103,6 +115,7 @@
       additional_classes
     )
     }}"
+    style="{{ button_styles|join(' ') }}"
     {{ button_disabled_attr }}
   >
     {% if has_icon %}

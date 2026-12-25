@@ -14,11 +14,13 @@ props:
       enum:
         - primary
         - secondary
+        - secondary-solid
         - primary-inverted
         - secondary-inverted
       meta:enum:
         primary: Primary
         secondary: Secondary
+        secondary-solid: Secondary solid
         primary-inverted: Primary inverted
         secondary-inverted: Secondary inverted
       examples:
@@ -33,6 +35,18 @@ props:
       type: string
       title: Link
       format: uri-reference
+    background_color:
+      type: string
+      title: Background color
+      description: Overrides the background color of the selected style.
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
+    text_color:
+      type: string
+      title: Text color
+      description: Overrides the text color of the selected style.
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
     size:
       type: string
       title: Button size
