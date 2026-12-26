@@ -19,46 +19,69 @@
  */
 #}
 
-{% set classes = 'flex justify-start relative' %}
-{% set attributes = attributes ? attributes.addClass(classes) : ' class="' ~ classes ~ '"' %}
+{% import _self as menus %}
+{% set attributes = attributes.addClass('site-header__navigation') %}
 
 <nav {{ attributes }} aria-label="{{ menu_label }}">
-  <ul class="flex flex-col gap-1 p-0 font-body md:w-auto md:flex-row" data-level="1">
+  <button
+    class="site-header__menu-toggle"
+    type="button"
+    aria-label="{{ 'Open menu'|t }}"
+    aria-controls="main-navigation-menu"
+    aria-expanded="false"
+    data-label-closed="{{ 'Open menu'|t }}"
+    data-label-open="{{ 'Close menu'|t }}"
+    hidden
+  >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" />
+    </svg>
+  </button>
+  <ul class="site-header__menu" id="main-navigation-menu" data-level="1">
+    {{ menus.menu_links(items, 0) }}
+  </ul>
+</nav>
+
+{% macro menu_links(items, menu_level) %}
+  {% import _self as menus %}
+
+  {% if items %}
     {% for item in items %}
       {% set title = item.title is not empty ? item.title : item.text %}
-      {# Capture the rendered URL before testing it for emptiness, since it's a Drupal object under the hood.
-      The - prefix and suffix prevent errant whitespace in the resulting `url` variable. #}
-      {% set url %}
-        {{- item.url -}}
-      {% endset %}
-
+      {% set is_join_cta = menu_level == 0 and (title|striptags|trim|lower) == 'join the network' %}
       {% set item_classes =
         [
-          item.in_active_trail ? 'bg-muted/50 is-active-trail' : '',
-          'flex flex-wrap justify-between md:flex-nowrap',
-          'md:w-auto md:relative md:max-w-[375px]',
-          'text-base rounded-md'
+          'site-header__item',
+          'site-header__item--level-' ~ (menu_level + 1),
+          item.in_active_trail ? 'is-active-trail' : '',
+          item.below ? 'site-header__item--has-children' : '',
+          is_join_cta ? 'site-header__item--cta' : ''
         ]|filter(c => c is not empty)
       %}
 
       {% if item.attributes %}
         {% do item.attributes.addClass(item_classes) %}
-        {% do item.attributes.setAttribute('data-level', 1) %}
+        {% do item.attributes.setAttribute('data-level', menu_level + 1) %}
       {% else %}
-        {% set item_attributes_string = 'class="' ~ (item_classes|join(' ')) ~ '" data-level="1"' %}
+        {% set item_attributes_string = 'class="' ~ (item_classes|join(' ')) ~ '" data-level="' ~ (menu_level + 1) ~ '"' %}
       {% endif %}
 
       <li {{ item.attributes ? : item_attributes_string }}>
-        {% if url is not empty %}
-          <a
-            href="{{ url }}"
-            class="flex min-h-[44px] shrink-1 grow-1 basis-0 items-center gap-1 rounded-md p-2 duration-300 md:min-h-auto hover:md:bg-primary hover:md:text-primary-foreground focus:md:bg-primary focus:md:text-primary-foreground xl:px-3"
-            data-level="1"
-          >
-            {{ title }}
-          </a>
+        {{
+          link(
+            title,
+            item.url,
+            {
+              class: ['site-header__link']
+            }
+          )
+        }}
+        {% if item.below %}
+          <ul class="site-header__submenu" data-level="{{ menu_level + 2 }}">
+            {{ menus.menu_links(item.below, menu_level + 1) }}
+          </ul>
         {% endif %}
       </li>
     {% endfor %}
-  </ul>
-</nav>
+  {% endif %}
+{% endmacro %}

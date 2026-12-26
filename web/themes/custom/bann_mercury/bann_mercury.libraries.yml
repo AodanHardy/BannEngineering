@@ -11,6 +11,11 @@ global:
         minified: true
       src/theme.css:
         preprocess: false
+  js:
+    build/header-navigation.js: { minified: true }
+  dependencies:
+    - core/drupal
+    - core/once
 
 messages:
   js:
