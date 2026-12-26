@@ -90,10 +90,40 @@
     {% endif %}
   </main>
 
-  {% if page.footer %}
-    <footer role="contentinfo">
-      {{ page.footer }}
-    </footer>
-  {% endif %}
+  {% set footer_disclaimer = page.footer_disclaimer|render %}
+  <footer role="contentinfo">
+    {% embed 'bann_mercury:footer' %}
+      {% block footer_first %}
+        {{ page.footer_branding }}
+      {% endblock %}
+      {% block footer_last %}
+        <div class="site-footer__navigation">
+          <section class="site-footer__column site-footer__explore">
+            <h2>{{ 'Explore'|t }}</h2>
+            {{ page.footer }}
+          </section>
+          <section class="site-footer__column site-footer__contact">
+            <h2>{{ 'Get in touch'|t }}</h2>
+            {{ page.footer_contact }}
+          </section>
+        </div>
+      {% endblock %}
+      {% block footer_utility_first %}
+        <div class="site-footer__copyright">
+          © {{ 'now'|date('Y') }} {{ site_name|default('Bann Engineering Network') }}
+        </div>
+        {{ page.footer_utility }}
+      {% endblock %}
+      {% block footer_utility_last %}
+        {% if footer_disclaimer|striptags|trim %}
+          {{ footer_disclaimer }}
+        {% else %}
+          <p>
+            Fictional organisation — demonstration website.
+          </p>
+        {% endif %}
+      {% endblock %}
+    {% endembed %}
+  </footer>
 </div>
 {# /.layout-container #}

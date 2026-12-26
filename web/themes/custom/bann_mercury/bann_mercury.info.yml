@@ -10,6 +10,10 @@ generator: "mercury:1.0.6"
 regions:
   content: Content
   header: Header
-  footer: Footer
+  footer: Explore
+  footer_branding: "Footer branding"
+  footer_contact: "Footer contact"
+  footer_utility: "Footer utility links"
+  footer_disclaimer: "Footer disclaimer"
 dependencies:
   - "canvas:canvas"

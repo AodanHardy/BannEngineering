@@ -1,0 +1,8 @@
+uuid: f9b0fef4-446a-4f96-bd34-f81a4e72dc67
+langcode: en
+status: true
+dependencies: {  }
+id: footer-contact
+label: 'Get in touch'
+description: 'Contact and membership links displayed in the site footer.'
+locked: false

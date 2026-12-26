@@ -1,0 +1,8 @@
+uuid: f50b0325-617d-4f50-8288-b0104b2ae7b8
+langcode: en
+status: true
+dependencies: {  }
+id: footer-utility
+label: 'Footer utility links'
+description: 'Privacy and accessibility links displayed in the site footer.'
+locked: false

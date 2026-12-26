@@ -1,0 +1,27 @@
+uuid: 493a5738-8838-414b-94cf-262c6193dc73
+langcode: en
+status: false
+dependencies:
+  config:
+    - system.menu.footer-contact
+  module:
+    - system
+active_version: 718318e42f3c3318
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:footer-contact'
+        label: 'Get in touch'
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+label: 'Get in touch'
+id: block.system_menu_block.footer-contact
+provider: system
+source: block
+source_local_id: 'system_menu_block:footer-contact'

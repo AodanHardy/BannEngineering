@@ -31,6 +31,11 @@
   --font-mono: "Fira Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
   --font-body: "Inter", Arial, Helvetica, sans-serif;
   --radius: 0.5rem;
+  --footer-background: var(--primary);
+  --footer-foreground: #fff;
+  --footer-muted: #c7d2dc;
+  --footer-divider: rgb(255 255 255 / 22%);
+  --footer-accent: var(--secondary);
   --shadow-x: 0;
   --shadow-y: 1px;
   --shadow-blur: 3px;

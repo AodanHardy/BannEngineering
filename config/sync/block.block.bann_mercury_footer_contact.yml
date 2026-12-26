@@ -1,0 +1,25 @@
+uuid: 69e103b2-bf51-4c10-88d1-dcf6b17decbb
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer-contact
+  module:
+    - system
+  theme:
+    - bann_mercury
+id: bann_mercury_footer_contact
+theme: bann_mercury
+region: footer_contact
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer-contact'
+settings:
+  id: 'system_menu_block:footer-contact'
+  label: 'Get in touch'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }
