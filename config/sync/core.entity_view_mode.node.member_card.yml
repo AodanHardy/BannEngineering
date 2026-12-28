@@ -1,0 +1,11 @@
+uuid: 3cd87637-b754-43dc-b54c-ac3404f8828d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.member_card
+label: 'Member card'
+description: null
+targetEntityType: node
+cache: true

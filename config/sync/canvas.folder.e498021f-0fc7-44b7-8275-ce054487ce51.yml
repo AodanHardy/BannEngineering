@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - canvas.component.block.views_block.content_recent-block_1
+    - canvas.component.block.views_block.members-all_members
+    - canvas.component.block.views_block.members-featured_members
     - canvas.component.block.views_block.news-all_news
     - canvas.component.block.views_block.news-latest_news
     - canvas.component.block.views_block.who_s_online-who_s_online_block
@@ -12,6 +14,8 @@ configEntityTypeId: component
 weight: 0
 items:
   - block.views_block.content_recent-block_1
+  - block.views_block.members-all_members
+  - block.views_block.members-featured_members
   - block.views_block.news-all_news
   - block.views_block.news-latest_news
   - block.views_block.who_s_online-who_s_online_block

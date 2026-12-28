@@ -1,0 +1,258 @@
+uuid: 9a7ab56c-3731-4a03-a65f-f1406d9f401e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.member_card
+    - node.type.member_business
+    - taxonomy.vocabulary.counties
+    - taxonomy.vocabulary.specialisms
+  module:
+    - node
+    - taxonomy
+    - user
+  enforced:
+    config:
+      - field.storage.node.field_county
+      - field.storage.node.field_specialisms
+      - field.storage.node.field_featured
+id: members
+label: Members
+module: views
+description: 'Published member businesses.'
+tag: Members
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Members
+      fields: {  }
+      pager:
+        type: full
+        options:
+          offset: 0
+          items_per_page: 9
+          id: 0
+          quantity: 9
+      exposed_form:
+        type: basic
+        options: {  }
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: 'No members match your search. Try changing your filters.'
+          tokenize: false
+      sorts:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+          entity_field: title
+          plugin_id: standard
+          order: ASC
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            member_business: member_business
+          group: 1
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+          entity_field: title
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: name_op
+            label: 'Business name'
+            description: ''
+            use_operator: false
+            operator: name_op
+            identifier: name
+            required: false
+            remember: false
+            multiple: false
+        field_county_target_id:
+          id: field_county_target_id
+          table: node__field_county
+          field: field_county_target_id
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: county_op
+            label: County
+            description: ''
+            use_operator: false
+            operator: county_op
+            identifier: county
+            required: false
+            remember: false
+            multiple: false
+          reduce_duplicates: true
+          vid: counties
+          type: select
+          hierarchy: false
+          limit: true
+        field_specialisms_target_id:
+          id: field_specialisms_target_id
+          table: node__field_specialisms
+          field: field_specialisms_target_id
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: specialism_op
+            label: Specialism
+            description: ''
+            use_operator: false
+            operator: specialism_op
+            identifier: specialism
+            required: false
+            remember: false
+            multiple: false
+          reduce_duplicates: true
+          vid: specialisms
+          type: select
+          hierarchy: false
+          limit: true
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      style:
+        type: default
+        options:
+          row_class: ''
+          default_row_class: true
+      row:
+        type: 'entity:node'
+        options:
+          relationship: none
+          view_mode: member_card
+      query:
+        type: views_query
+        options:
+          distinct: true
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  all_members:
+    id: all_members
+    display_title: 'All members'
+    display_plugin: block
+    position: 1
+    display_options:
+      display_extenders: {  }
+      block_description: 'All members'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  featured_members:
+    id: featured_members
+    display_title: 'Featured members'
+    display_plugin: block
+    position: 2
+    display_options:
+      pager:
+        type: some
+        options:
+          offset: 0
+          items_per_page: 3
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            member_business: member_business
+          group: 1
+        field_featured_value:
+          id: field_featured_value
+          table: node__field_featured
+          field: field_featured_value
+          plugin_id: boolean
+          value: '1'
+          group: 1
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      defaults:
+        pager: false
+        filters: false
+        filter_groups: false
+      display_extenders: {  }
+      block_description: 'Featured members'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }

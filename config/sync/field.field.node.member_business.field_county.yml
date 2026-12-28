@@ -1,0 +1,24 @@
+uuid: 332bdd85-ff26-4ee4-b3d3-41b9c9c3f41e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_county
+    - node.type.member_business
+    - taxonomy.vocabulary.counties
+id: node.member_business.field_county
+field_name: field_county
+entity_type: node
+bundle: member_business
+label: County
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      counties: counties
+field_type: entity_reference

@@ -1,0 +1,18 @@
+uuid: 44ba7ddd-95c0-42c8-9275-5aefc312079e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.member_business
+id: node.member_business.title
+field_name: title
+entity_type: node
+bundle: member_business
+label: 'Business name'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

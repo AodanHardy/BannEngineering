@@ -1,0 +1,26 @@
+uuid: e679bc14-ad0d-4e41-bd26-a0f14d8f47fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.members
+  module:
+    - views
+active_version: 0021c349f1a1a3d6
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:members-featured_members'
+        label: 'Featured members'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Featured members'
+id: block.views_block.members-featured_members
+provider: views
+source: block
+source_local_id: 'views_block:members-featured_members'

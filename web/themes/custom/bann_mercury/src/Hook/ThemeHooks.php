@@ -148,6 +148,9 @@ final class ThemeHooks {
     $variables['full_news_article'] = $route_name === 'entity.node.canonical'
       && $node instanceof NodeInterface
       && $node->bundle() === 'news';
+    $variables['full_member_profile'] = $route_name === 'entity.node.canonical'
+      && $node instanceof NodeInterface
+      && $node->bundle() === 'member_business';
     if ($route_name === 'entity.canvas_page.canonical' || str_starts_with($this->routeMatch->getRouteObject()?->getPath() ?? '', '/canvas/')) {
       $variables['rendered_by_canvas'] = TRUE;
     }

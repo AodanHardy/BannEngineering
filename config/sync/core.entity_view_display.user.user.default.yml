@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.user.user.field_member_business
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
@@ -28,4 +29,5 @@ content:
     region: content
 hidden:
   created: true
+  field_member_business: true
   member_for: true

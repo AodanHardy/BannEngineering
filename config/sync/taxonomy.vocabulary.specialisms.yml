@@ -1,0 +1,9 @@
+uuid: a2c355e8-5cd4-4031-a8e6-78687e02cb39
+langcode: en
+status: true
+dependencies: {  }
+name: Specialisms
+vid: specialisms
+description: null
+weight: 0
+new_revision: false

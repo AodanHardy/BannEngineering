@@ -1,0 +1,24 @@
+uuid: 7c9578b9-b45a-4968-a620-f60f2f53a397
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_main_image
+    - media.type.image
+    - node.type.member_business
+id: node.member_business.field_main_image
+field_name: field_main_image
+entity_type: node
+bundle: member_business
+label: Logo
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

@@ -1,0 +1,11 @@
+uuid: f19301ce-8253-492d-8f5a-2e3b114f5f0c
+langcode: en
+status: true
+dependencies: {  }
+name: 'Member Business'
+type: member_business
+description: null
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

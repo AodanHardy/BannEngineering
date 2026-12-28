@@ -52,7 +52,7 @@
 <div class="layout-container">
   <header role="banner">
     {{ page.header }}
-    {% if not rendered_by_canvas and not full_news_article %}
+    {% if not rendered_by_canvas and not full_news_article and not full_member_profile %}
       <div class="container mx-auto px-4 pb-4">
         {{ breadcrumb }}
         {{ title }}

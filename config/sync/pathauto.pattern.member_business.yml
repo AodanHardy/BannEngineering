@@ -1,0 +1,23 @@
+uuid: d73e0f1c-d8f6-43a9-9f7a-6c10500263da
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.member_business
+  module:
+    - node
+id: member_business
+label: 'Member Business'
+type: 'canonical_entities:node'
+pattern: '/members/[node:title]'
+selection_criteria:
+  member_business:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      member_business: member_business
+selection_logic: and
+weight: 0
+relationships: {  }

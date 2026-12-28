@@ -1,0 +1,39 @@
+{% set logo = content.field_main_image|render %}
+{% set town = content.field_town|render %}
+{% set county = content.field_county|render %}
+{% set specialisms = content.field_specialisms|render %}
+{% set about = content.field_body|render %}
+{% set website = content.field_website|render %}
+{% set email = content.field_public_email|render %}
+{% set telephone = content.field_telephone|render %}
+<article {{ attributes.addClass('member-profile') }}>
+  <a class="member-profile__back" href="{{ path('<front>') ~ 'members' }}">{{ 'Back to members'|t }}</a>
+  <header class="member-profile__header">
+    {% if logo|trim %}<div class="member-profile__logo">{{ logo }}</div>{% endif %}
+    <div>
+      {{ title_prefix }}
+      <h1 {{ title_attributes.addClass('member-profile__title') }}>{{ label }}</h1>
+      {{ title_suffix }}
+      {% if town|trim or county|trim %}
+        <div class="member-profile__location">{{ town|trim|raw }}{% if town|trim and county|trim %}, {% endif %}{{ county|trim|raw }}</div>
+      {% endif %}
+      {% if specialisms|trim %}<div class="member-profile__specialisms">{{ specialisms }}</div>{% endif %}
+    </div>
+  </header>
+  <div class="member-profile__summary">{{ content.field_member_summary }}</div>
+  {% if about|trim %}
+    <section class="member-profile__about">
+      <h2>{{ 'About'|t }}</h2>
+      {{ about }}
+    </section>
+  {% endif %}
+  {% if website|trim or email|trim or telephone|trim %}
+    <section class="member-profile__contact">
+      <h2>{{ 'Contact'|t }}</h2>
+      {% if website|trim %}<div><strong>{{ 'Website'|t }}</strong> {{ website }}</div>{% endif %}
+      {% if email|trim %}<div><strong>{{ 'Email'|t }}</strong> {{ email }}</div>{% endif %}
+      {% if telephone|trim %}<div><strong>{{ 'Telephone'|t }}</strong> {{ telephone }}</div>{% endif %}
+    </section>
+  {% endif %}
+  {{ content|without('field_main_image', 'field_town', 'field_county', 'field_specialisms', 'field_body', 'field_website', 'field_public_email', 'field_telephone', 'field_member_summary') }}
+</article>

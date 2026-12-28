@@ -1,0 +1,24 @@
+uuid: 907f58d8-8123-463a-a633-8626cd1238e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - filter.format.basic_html
+    - node.type.member_business
+  module:
+    - text
+id: node.member_business.field_body
+field_name: field_body
+entity_type: node
+bundle: member_business
+label: About
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

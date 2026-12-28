@@ -1,0 +1,23 @@
+uuid: f5b97c08-1b1c-460d-ace4-949015b9c48e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_website
+    - node.type.member_business
+  module:
+    - link
+id: node.member_business.field_website
+field_name: field_website
+entity_type: node
+bundle: member_business
+label: Website
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

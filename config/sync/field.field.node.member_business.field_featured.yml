@@ -1,0 +1,23 @@
+uuid: bf711e94-de85-467c-8366-94158cc7bf95
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured
+    - node.type.member_business
+id: node.member_business.field_featured
+field_name: field_featured
+entity_type: node
+bundle: member_business
+label: Featured
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: false
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

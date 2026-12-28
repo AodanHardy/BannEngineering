@@ -1,0 +1,19 @@
+uuid: 7218059b-0725-43c3-84c9-b8172d49eb30
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_member_summary
+field_name: field_member_summary
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

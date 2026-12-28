@@ -1,0 +1,20 @@
+{% set logo = content.field_main_image|render %}
+{% set town = content.field_town|render %}
+{% set county = content.field_county|render %}
+<article {{ attributes.addClass('member-card') }}>
+  <div class="member-card__logo">
+    {{ logo }}
+  </div>
+  <div class="member-card__content">
+    {{ title_prefix }}
+    <h3 {{ title_attributes.addClass('member-card__title') }}><a href="{{ url }}">{{ label }}</a></h3>
+    {{ title_suffix }}
+    {% if town|trim or county|trim %}
+      <div class="member-card__location">
+        {{ town|trim|raw }}{% if town|trim and county|trim %}, {% endif %}{{ county|trim|raw }}
+      </div>
+    {% endif %}
+    <div class="member-card__summary">{{ content.field_member_summary }}</div>
+    {{ content|without('field_main_image', 'field_town', 'field_county', 'field_member_summary') }}
+  </div>
+</article>

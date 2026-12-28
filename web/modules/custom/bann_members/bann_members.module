@@ -1,0 +1,87 @@
+<?php
+
+/**
+ * @file
+ * Restricts member business and account field access.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Access\AccessResultInterface;
+use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_node_access().
+ */
+function bann_members_node_access(NodeInterface $node, $operation, AccountInterface $account): AccessResultInterface {
+  if ($operation !== 'update') {
+    return AccessResult::neutral();
+  }
+  if (!in_array('member', $account->getRoles(), TRUE) || $account->hasPermission('administer nodes')) {
+    return AccessResult::neutral()->cachePerPermissions()->addCacheContexts(['user.roles:member']);
+  }
+
+  $user = \Drupal::entityTypeManager()->getStorage('user')->load($account->id());
+  $linked_id = $user?->get('field_member_business')->target_id;
+  $allowed = $account->hasPermission('edit linked member business')
+    && $node->bundle() === 'member_business'
+    && $linked_id !== NULL
+    && (string) $linked_id === (string) $node->id();
+  $result = $allowed ? AccessResult::allowed() : AccessResult::forbidden();
+  $result->cachePerUser()->cachePerPermissions()->addCacheableDependency($node);
+  if ($user) {
+    $result->addCacheableDependency($user);
+  }
+  return $result;
+}
+
+/**
+ * Implements hook_entity_field_access().
+ */
+function bann_members_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, ?FieldItemListInterface $items = NULL): AccessResultInterface {
+  $entity_type = $field_definition->getTargetEntityTypeId();
+  $field = $field_definition->getName();
+
+  if ($entity_type === 'user' && $field === 'field_member_business') {
+    if ($operation === 'edit' && !$account->hasPermission('administer users')) {
+      return AccessResult::forbidden()->cachePerPermissions();
+    }
+    if ($operation === 'view' && !$account->hasPermission('administer users')) {
+      $user = $items?->getEntity();
+      $result = $user && (string) $user->id() === (string) $account->id()
+        ? AccessResult::neutral()
+        : AccessResult::forbidden();
+      return $result->cachePerUser();
+    }
+    return AccessResult::neutral()->cachePerPermissions();
+  }
+
+  if ($operation !== 'edit' || $entity_type !== 'node') {
+    return AccessResult::neutral();
+  }
+
+  if (in_array('member', $account->getRoles(), TRUE) && !$account->hasPermission('administer nodes')) {
+    $node = $items?->getEntity();
+    $bundle = $node instanceof NodeInterface ? $node->bundle() : $field_definition->getTargetBundle();
+    if ($bundle === NULL || $bundle === 'member_business') {
+      $allowed_fields = [
+        'field_main_image',
+        'field_member_summary',
+        'field_body',
+        'field_county',
+        'field_town',
+        'field_specialisms',
+        'field_website',
+        'field_public_email',
+        'field_telephone',
+      ];
+      if (!in_array($field, $allowed_fields, TRUE)) {
+        return AccessResult::forbidden()->cachePerPermissions()->addCacheContexts(['user.roles:member']);
+      }
+    }
+  }
+
+  return AccessResult::neutral()->cachePerPermissions()->addCacheContexts(['user.roles:member']);
+}

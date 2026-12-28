@@ -1,0 +1,7 @@
+bann_members.my_business:
+  path: '/my-business'
+  defaults:
+    _controller: '\Drupal\bann_members\Controller\MyBusinessController::page'
+    _title: 'My business'
+  requirements:
+    _permission: 'edit linked member business'

@@ -1,0 +1,19 @@
+uuid: 3be43e0b-f669-4338-acb5-45d8eaf5cf60
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_town
+    - node.type.member_business
+id: node.member_business.field_town
+field_name: field_town
+entity_type: node
+bundle: member_business
+label: Town
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

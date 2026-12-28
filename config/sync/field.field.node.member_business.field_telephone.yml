@@ -1,0 +1,21 @@
+uuid: 46b62d01-bbc8-493c-b7cc-5f7ecf3a92bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_telephone
+    - node.type.member_business
+  module:
+    - telephone
+id: node.member_business.field_telephone
+field_name: field_telephone
+entity_type: node
+bundle: member_business
+label: Telephone
+description: 'This contact detail is displayed publicly.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

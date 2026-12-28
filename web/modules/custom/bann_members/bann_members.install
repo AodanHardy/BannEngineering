@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @file
+ * Install the member business account field widget.
+ */
+
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+
+/**
+ * Implements hook_install().
+ */
+function bann_members_install(): void {
+  $display = EntityFormDisplay::load('user.user.default');
+  if ($display) {
+    $display->setComponent('field_member_business', [
+      'type' => 'entity_reference_autocomplete',
+      'weight' => 10,
+      'settings' => [
+        'match_operator' => 'CONTAINS',
+        'match_limit' => 10,
+        'size' => 60,
+        'placeholder' => '',
+      ],
+    ])->save();
+  }
+}

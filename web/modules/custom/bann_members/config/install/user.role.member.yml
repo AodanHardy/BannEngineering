@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - bann_members
+id: member
+label: Member
+weight: 3
+is_admin: false
+permissions:
+  - 'edit linked member business'

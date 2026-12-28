@@ -1,0 +1,65 @@
+uuid: 26bd7ad1-1d14-4d4c-b35d-cc4e63c015e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.member_card
+    - field.field.node.member_business.field_body
+    - field.field.node.member_business.field_county
+    - field.field.node.member_business.field_featured
+    - field.field.node.member_business.field_main_image
+    - field.field.node.member_business.field_member_summary
+    - field.field.node.member_business.field_public_email
+    - field.field.node.member_business.field_specialisms
+    - field.field.node.member_business.field_telephone
+    - field.field.node.member_business.field_town
+    - field.field.node.member_business.field_website
+    - node.type.member_business
+  module:
+    - user
+id: node.member_business.member_card
+targetEntityType: node
+bundle: member_business
+mode: member_card
+content:
+  field_county:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_main_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_member_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_town:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  field_body: true
+  field_featured: true
+  field_public_email: true
+  field_specialisms: true
+  field_telephone: true
+  field_website: true
+  links: true
