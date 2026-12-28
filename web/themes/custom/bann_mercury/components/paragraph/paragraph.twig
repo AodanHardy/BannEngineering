@@ -1,0 +1,57 @@
+{#
+/**
+ * @file
+ * Template for a Bootstrap 5 Paragraph component.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper element.
+ * - text: The paragraph text content. Required. Accepts HTML.
+ * - text_color: Bootstrap text color utility class.
+ * - margin_*/padding_* props: Bootstrap spacing classes.
+ * - custom_class: Additional CSS classes.
+ *
+ * Note: If the text content contains block-level HTML elements (p, div, ul,
+ * ol, blockquote), the wrapper renders as a <div> to avoid invalid nesting.
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% if text is iterable %}
+  {% set text_rendered = text.value is defined and text.value is not iterable ? text.value : text|render %}
+{% else %}
+  {% set text_rendered = text|default('') %}
+{% endif %}
+{% set text_markup = text_rendered|lower %}
+{% set has_block_tags = text_markup matches '/<\\s*(p|div|ul|ol|blockquote)\\b/' %}
+{% set wrapper_tag = has_block_tags ? 'div' : 'p' %}
+{% set paragraph_custom_text_color = custom_text_color.cssColorValue|default(custom_text_color|default('')) %}
+
+{% set classes = [
+  'paragraph',
+  text_color and text_color != 'none' and paragraph_custom_text_color is empty ? text_color : '',
+  margin_all,
+  margin_top,
+  margin_bottom,
+  margin_start,
+  margin_end,
+  margin_x,
+  margin_y,
+  padding_all,
+  padding_top,
+  padding_bottom,
+  padding_start,
+  padding_end,
+  padding_x,
+  padding_y,
+  custom_class|default(''),
+]|filter(v => v) %}
+
+{% set paragraph_attributes = attributes.addClass(classes) %}
+{% if paragraph_custom_text_color is not empty %}
+  {% set paragraph_attributes = paragraph_attributes.setAttribute('style', 'color: ' ~ paragraph_custom_text_color ~ ';') %}
+{% endif %}
+
+<{{ wrapper_tag }}{{ paragraph_attributes }}>
+  {{ text_rendered }}
+</{{ wrapper_tag }}>

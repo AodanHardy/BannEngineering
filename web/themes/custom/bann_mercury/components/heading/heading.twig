@@ -3,6 +3,7 @@
 {% set heading_text_color = text_color|default('default') %}
 {% set heading_text_size = text_size|default('heading-responsive-4xl') %}
 {% set has_url = url is not empty ? 'yes' : 'no' %}
+{% set heading_custom_text_color = custom_text_color.cssColorValue|default(custom_text_color|default('')) %}
 
 {% set heading_variants =
   html_cva(
@@ -70,19 +71,20 @@
     additional_classes
   )
 %}
+{% set heading_style = heading_custom_text_color is not empty ? 'color: ' ~ heading_custom_text_color ~ ';' : '' %}
 
 {% if heading_level == 1 %}
-  <h1 class="{{ heading_class_attr }}">{{ heading_content }}</h1>
+  <h1 class="{{ heading_class_attr }}" style="{{ heading_style }}">{{ heading_content }}</h1>
 {% elseif heading_level == 2 %}
-  <h2 class="{{ heading_class_attr }}">{{ heading_content }}</h2>
+  <h2 class="{{ heading_class_attr }}" style="{{ heading_style }}">{{ heading_content }}</h2>
 {% elseif heading_level == 3 %}
-  <h3 class="{{ heading_class_attr }}">{{ heading_content }}</h3>
+  <h3 class="{{ heading_class_attr }}" style="{{ heading_style }}">{{ heading_content }}</h3>
 {% elseif heading_level == 4 %}
-  <h4 class="{{ heading_class_attr }}">{{ heading_content }}</h4>
+  <h4 class="{{ heading_class_attr }}" style="{{ heading_style }}">{{ heading_content }}</h4>
 {% elseif heading_level == 5 %}
-  <h5 class="{{ heading_class_attr }}">{{ heading_content }}</h5>
+  <h5 class="{{ heading_class_attr }}" style="{{ heading_style }}">{{ heading_content }}</h5>
 {% elseif heading_level == 6 %}
-  <h6 class="{{ heading_class_attr }}">{{ heading_content }}</h6>
+  <h6 class="{{ heading_class_attr }}" style="{{ heading_style }}">{{ heading_content }}</h6>
 {% else %}
-  <span class="{{ heading_class_attr }} block">{{ heading_content }}</span>
+  <span class="{{ heading_class_attr }} block" style="{{ heading_style }}">{{ heading_content }}</span>
 {% endif %}

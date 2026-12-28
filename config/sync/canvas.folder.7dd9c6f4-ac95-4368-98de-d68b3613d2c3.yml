@@ -8,6 +8,7 @@ dependencies:
     - canvas.component.sdc.bann_mercury.card-logo
     - canvas.component.sdc.bann_mercury.card-pricing
     - canvas.component.sdc.bann_mercury.card-testimonial
+    - canvas.component.sdc.bann_mercury.staff-card
 name: Card
 configEntityTypeId: component
 weight: 0
@@ -17,3 +18,4 @@ items:
   - sdc.bann_mercury.card-logo
   - sdc.bann_mercury.card-pricing
   - sdc.bann_mercury.card-testimonial
+  - sdc.bann_mercury.staff-card

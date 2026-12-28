@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - canvas.component.sdc.bann_mercury.paragraph
     - canvas.component.sdc.canvas_bootstrap.accordion
     - canvas.component.sdc.canvas_bootstrap.accordion-container
     - canvas.component.sdc.canvas_bootstrap.blockquote
@@ -23,6 +24,7 @@ name: 'Canvas Bootstrap'
 configEntityTypeId: component
 weight: 0
 items:
+  - sdc.bann_mercury.paragraph
   - sdc.canvas_bootstrap.accordion
   - sdc.canvas_bootstrap.accordion-container
   - sdc.canvas_bootstrap.blockquote

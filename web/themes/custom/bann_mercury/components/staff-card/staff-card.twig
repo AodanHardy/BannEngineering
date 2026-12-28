@@ -1,0 +1,72 @@
+{% set alignments = {
+  left: 'flex-start',
+  center: 'center',
+  right: 'flex-end'
+} %}
+{% set shapes = {
+  circle: '50%',
+  square: '0',
+  rounded: 'var(--radius, 8px)'
+} %}
+{% set alignment = alignment in (alignments|keys) ? alignment : 'center' %}
+{% set photo_shape = photo_shape in (shapes|keys) ? photo_shape : 'circle' %}
+{% set border_style = border_style in ['none', 'solid', 'dashed', 'dotted'] ? border_style : 'none' %}
+{% set visible_border_width = border_style == 'none' ? 0 : border_width ?? 1 %}
+{% set heading_color_value = heading_color.cssColorValue|default(heading_color|default('')) %}
+{% set description_color_value = description_color.cssColorValue|default(description_color|default('')) %}
+{% set background_color_value = background_color.cssColorValue|default(background_color|default('')) %}
+{% set border_color_value = border_color.cssColorValue|default(border_color|default('')) %}
+{% set styles = [
+  '--staff-card-alignment: ' ~ alignment,
+  '--staff-card-items: ' ~ alignments[alignment],
+  '--staff-card-photo-radius: ' ~ shapes[photo_shape],
+  '--staff-card-heading-size: ' ~ heading_size ?? 24 ~ 'px',
+  '--staff-card-description-size: ' ~ description_size ?? 16 ~ 'px',
+  '--staff-card-photo-size: ' ~ photo_size ?? 200 ~ 'px',
+  '--staff-card-photo-x: ' ~ photo_position_x ?? 50 ~ '%',
+  '--staff-card-photo-y: ' ~ photo_position_y ?? 50 ~ '%',
+  '--staff-card-photo-gap: ' ~ photo_heading_gap ?? 16 ~ 'px',
+  '--staff-card-text-gap: ' ~ heading_description_gap ?? 8 ~ 'px',
+  '--staff-card-padding: ' ~ padding ?? 0 ~ 'px',
+  '--staff-card-border-style: ' ~ border_style,
+  '--staff-card-border-width: ' ~ visible_border_width ~ 'px',
+  '--staff-card-border-radius: ' ~ border_radius ?? 0 ~ 'px'
+] %}
+{% if heading_color_value is not empty %}
+  {% set styles = styles|merge(['--staff-card-heading-color: ' ~ heading_color_value]) %}
+{% endif %}
+{% if description_color_value is not empty %}
+  {% set styles = styles|merge(['--staff-card-description-color: ' ~ description_color_value]) %}
+{% endif %}
+{% if background_color_value is not empty %}
+  {% set styles = styles|merge(['--staff-card-background-color: ' ~ background_color_value]) %}
+{% endif %}
+{% if border_color_value is not empty %}
+  {% set styles = styles|merge(['--staff-card-border-color: ' ~ border_color_value]) %}
+{% endif %}
+
+<div class="staff-card" style="{{ styles|join('; ') }}">
+  {% if media.src is not empty %}
+    <img class="staff-card__photo" src="{{ file_url(media.src) }}" alt="{{ media.alt ?? '' }}" loading="lazy" />
+  {% endif %}
+  {% if heading is not empty %}
+    {% if heading_level == 1 %}
+      <h1 class="staff-card__heading">{{ heading }}</h1>
+    {% elseif heading_level == 2 %}
+      <h2 class="staff-card__heading">{{ heading }}</h2>
+    {% elseif heading_level == 4 %}
+      <h4 class="staff-card__heading">{{ heading }}</h4>
+    {% elseif heading_level == 5 %}
+      <h5 class="staff-card__heading">{{ heading }}</h5>
+    {% elseif heading_level == 6 %}
+      <h6 class="staff-card__heading">{{ heading }}</h6>
+    {% else %}
+      <h3 class="staff-card__heading">{{ heading }}</h3>
+    {% endif %}
+  {% endif %}
+  {% if description is not empty %}
+    <p class="staff-card__description">
+      {{ description }}
+    </p>
+  {% endif %}
+</div>

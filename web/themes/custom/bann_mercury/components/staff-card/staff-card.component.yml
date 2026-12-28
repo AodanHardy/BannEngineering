@@ -1,0 +1,166 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Staff card
+description: An individual staff card with a photo, heading, and description.
+group: Card
+status: stable
+props:
+  type: object
+  properties:
+    media:
+      $ref: json-schema-definitions://canvas.module/image
+      title: Photo
+      type: object
+    heading:
+      type: string
+      title: Name or heading
+      examples:
+        - Staff member
+    description:
+      type: string
+      title: Description
+      pattern: (.|\r?\n)*
+      examples:
+        - Role or description
+    heading_level:
+      type: integer
+      title: Heading level
+      enum: [1, 2, 3, 4, 5, 6]
+      default: 3
+      examples:
+        - 3
+    heading_size:
+      type: integer
+      title: Heading font size (px)
+      minimum: 10
+      maximum: 120
+      default: 24
+      examples:
+        - 24
+    heading_color:
+      type: string
+      title: Heading color
+      $ref: json-schema-definitions://canvas.module/color
+      x-canvas-color-picker: kit-and-free
+    description_size:
+      type: integer
+      title: Description font size (px)
+      minimum: 10
+      maximum: 80
+      default: 16
+      examples:
+        - 16
+    description_color:
+      type: string
+      title: Description color
+      $ref: json-schema-definitions://canvas.module/color
+      x-canvas-color-picker: kit-and-free
+    alignment:
+      type: string
+      title: Text alignment
+      enum: [left, center, right]
+      meta:enum:
+        left: Left
+        center: Centre
+        right: Right
+      default: center
+      examples:
+        - center
+    photo_shape:
+      type: string
+      title: Photo shape
+      enum: [circle, square, rounded]
+      meta:enum:
+        circle: Circle
+        square: Square
+        rounded: Rounded square
+      default: circle
+      examples:
+        - circle
+    photo_size:
+      type: integer
+      title: Photo size (px)
+      minimum: 32
+      maximum: 1200
+      default: 200
+      examples:
+        - 200
+    photo_position_x:
+      type: integer
+      title: Photo crop horizontal position (%)
+      description: 0 is left, 50 is centre, and 100 is right.
+      minimum: 0
+      maximum: 100
+      default: 50
+      examples:
+        - 50
+    photo_position_y:
+      type: integer
+      title: Photo crop vertical position (%)
+      description: 0 is top, 50 is centre, and 100 is bottom.
+      minimum: 0
+      maximum: 100
+      default: 50
+      examples:
+        - 50
+    photo_heading_gap:
+      type: integer
+      title: Gap after photo (px)
+      minimum: 0
+      maximum: 200
+      default: 16
+      examples:
+        - 16
+    heading_description_gap:
+      type: integer
+      title: Gap between heading and description (px)
+      minimum: 0
+      maximum: 200
+      default: 8
+      examples:
+        - 8
+    padding:
+      type: integer
+      title: Card padding (px)
+      minimum: 0
+      maximum: 200
+      default: 0
+      examples:
+        - 0
+    background_color:
+      type: string
+      title: Card background color
+      $ref: json-schema-definitions://canvas.module/color
+      x-canvas-color-picker: kit-and-free
+    border_style:
+      type: string
+      title: Card border style
+      enum: [none, solid, dashed, dotted]
+      meta:enum:
+        none: None
+        solid: Solid
+        dashed: Dashed
+        dotted: Dotted
+      default: none
+      examples:
+        - none
+    border_width:
+      type: integer
+      title: Card border width (px)
+      minimum: 0
+      maximum: 20
+      default: 1
+      examples:
+        - 1
+    border_color:
+      type: string
+      title: Card border color
+      $ref: json-schema-definitions://canvas.module/color
+      x-canvas-color-picker: kit-and-free
+    border_radius:
+      type: integer
+      title: Card corner radius (px)
+      minimum: 0
+      maximum: 200
+      default: 0
+      examples:
+        - 0

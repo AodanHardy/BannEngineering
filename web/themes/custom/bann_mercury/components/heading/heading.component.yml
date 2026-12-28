@@ -65,6 +65,12 @@ props:
         accent: Accent
       examples:
         - default
+    custom_text_color:
+      type: string
+      title: Custom text color
+      description: Choose any color to override the selected text color preset.
+      $ref: "json-schema-definitions://canvas.module/color"
+      x-canvas-color-picker: kit-and-free
     align:
       type: string
       title: Text alignment
