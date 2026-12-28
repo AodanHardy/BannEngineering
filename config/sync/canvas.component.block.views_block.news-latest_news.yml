@@ -1,0 +1,26 @@
+uuid: 091d2840-2484-4c1b-a793-87b669f19097
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.news
+  module:
+    - views
+active_version: 0ef2aa221c8e4965
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:news-latest_news'
+        label: 'Latest news'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Latest news'
+id: block.views_block.news-latest_news
+provider: views
+source: block
+source_local_id: 'views_block:news-latest_news'

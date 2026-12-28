@@ -1,0 +1,19 @@
+<article {{ attributes.addClass('news-card') }}>
+  {% if content.field_main_image %}
+    <div class="news-card__image">
+      {{ content.field_main_image }}
+    </div>
+  {% endif %}
+  <div class="news-card__content">
+    {{ title_prefix }}
+    <h3 {{ title_attributes.addClass('news-card__title') }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></h3>
+    {{ title_suffix }}
+    <div class="news-card__summary">
+      {{ content.field_summay }}
+    </div>
+    <div class="news-card__date">
+      {{ date }}
+    </div>
+    {{ content|without('field_main_image', 'field_summay') }}
+  </div>
+</article>

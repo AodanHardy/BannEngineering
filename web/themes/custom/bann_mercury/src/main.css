@@ -182,6 +182,68 @@
 }
 
 @layer components {
+  .view-news .view-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .view-news .view-content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .view-news .view-content {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .news-card {
+    height: 100%;
+    padding: 1rem;
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .news-card__image {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    aspect-ratio: 16 / 9;
+  }
+
+  .news-card__image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .news-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .news-card__title {
+    font-size: var(--text-2xl);
+  }
+
+  .news-card__title a:hover {
+    text-decoration: underline;
+  }
+
+  .news-card__date {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+  }
+
   .webform-submission-form {
     .visually-hidden {
       @apply sr-only;

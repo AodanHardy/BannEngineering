@@ -1,0 +1,36 @@
+uuid: 1e6a6eb4-92d6-4960-89f0-a80801e36f00
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.news_card
+    - field.field.node.news.field_body
+    - field.field.node.news.field_main_image
+    - field.field.node.news.field_summay
+    - node.type.news
+  module:
+    - user
+id: node.news.news_card
+targetEntityType: node
+bundle: news
+mode: news_card
+content:
+  field_main_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_summay:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_body: true
+  links: true

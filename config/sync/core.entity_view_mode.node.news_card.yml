@@ -1,0 +1,11 @@
+uuid: 486f8a32-bd37-4d78-9d06-d577212f6cc5
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.news_card
+label: 'News card'
+description: null
+targetEntityType: node
+cache: true
