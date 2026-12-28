@@ -6,6 +6,8 @@
 
 To change the fonts or colors, copy the `src/theme.css` and `src/fonts.css` files to the web root, so that `theme.css` and `fonts.css` are sitting next to `index.php`. Commit them to your Git repository, and clear Drupal's cache. You can customize them however you like; changes you make to it will be reflected immediately on your site.
 
+To add a short secondary-color underline to a Heading component, enter `section-heading` in its CSS classes field. The style is defined globally in `src/theme.css`.
+
 If you change the fonts, make sure to update `templates/includes/preload.twig`, which preloads BannMercury's Outfit and Inter files.
 
 ### Advanced customizations

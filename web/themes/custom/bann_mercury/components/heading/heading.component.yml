@@ -84,6 +84,10 @@ props:
         right: Right
       examples:
         - left
+    css_classes:
+      type: string
+      title: CSS classes
+      description: "Optional space-separated classes. Use section-heading for a section underline."
     url:
       type: string
       title: Link

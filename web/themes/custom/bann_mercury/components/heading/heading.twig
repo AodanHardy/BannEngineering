@@ -51,6 +51,7 @@
 {% if additional_classes is iterable %}
   {% set additional_classes = additional_classes|join(' ') %}
 {% endif %}
+{% set additional_classes = (additional_classes ~ ' ' ~ (css_classes|default('')))|trim %}
 
 {% set heading_content %}
   {% if has_url == 'yes' %}
