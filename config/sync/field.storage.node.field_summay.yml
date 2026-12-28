@@ -1,0 +1,19 @@
+uuid: d0402bf9-b0f3-4f3e-9388-bb2a44349f0d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_summay
+field_name: field_summay
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
