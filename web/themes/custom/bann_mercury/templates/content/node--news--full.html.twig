@@ -1,0 +1,36 @@
+{% set news_url = path('<front>') ~ 'news' %}
+{% set summary = content.field_summay|render %}
+{% set main_image = content.field_main_image|render %}
+<article {{ attributes.addClass('news-article') }}>
+  <header class="news-article__header">
+    <a class="news-article__back" href="{{ news_url }}">{{ 'Back to news'|t }}</a>
+    {% if date %}
+      <div class="news-article__date">
+        {{ date }}
+      </div>
+    {% endif %}
+    {{ title_prefix }}
+    <h1 {{ title_attributes.addClass('news-article__title') }}>{{ label }}</h1>
+    {{ title_suffix }}
+    {% if summary|trim %}
+      <div class="news-article__summary">
+        {{ summary }}
+      </div>
+    {% endif %}
+  </header>
+
+  {% if main_image|trim %}
+    <div class="news-article__media">
+      {{ main_image }}
+    </div>
+  {% endif %}
+
+  <div class="news-article__body">
+    {{ content.field_body }}
+    {{ content|without('field_main_image', 'field_summay', 'field_body') }}
+  </div>
+
+  <footer class="news-article__footer">
+    <a class="news-article__back" href="{{ news_url }}">{{ 'Back to all news'|t }}</a>
+  </footer>
+</article>

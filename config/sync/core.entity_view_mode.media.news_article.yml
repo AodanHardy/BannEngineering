@@ -1,0 +1,11 @@
+uuid: 12673bec-c89b-4408-b349-b08aed8524a5
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.news_article
+label: 'News article'
+description: null
+targetEntityType: media
+cache: true

@@ -1,0 +1,43 @@
+uuid: 13739939-8c23-4213-9f9b-a7d1bd90b15a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.news.field_body
+    - field.field.node.news.field_main_image
+    - field.field.node.news.field_summay
+    - node.type.news
+  module:
+    - text
+    - user
+id: node.news.full
+targetEntityType: node
+bundle: news
+mode: full
+content:
+  field_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_main_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: news_article
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_summay:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  links: true

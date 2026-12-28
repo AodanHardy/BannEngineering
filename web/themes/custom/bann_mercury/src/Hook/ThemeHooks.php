@@ -18,6 +18,7 @@ use Drupal\Core\Messenger\MessengerTrait;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\bann_mercury\RenderCallbacks;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\node\NodeInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -143,6 +144,10 @@ final class ThemeHooks {
       ->toRenderable();
 
     $route_name = $this->routeMatch->getRouteName();
+    $node = $this->routeMatch->getParameter('node');
+    $variables['full_news_article'] = $route_name === 'entity.node.canonical'
+      && $node instanceof NodeInterface
+      && $node->bundle() === 'news';
     if ($route_name === 'entity.canvas_page.canonical' || str_starts_with($this->routeMatch->getRouteObject()?->getPath() ?? '', '/canvas/')) {
       $variables['rendered_by_canvas'] = TRUE;
     }
