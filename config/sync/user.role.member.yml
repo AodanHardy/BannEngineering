@@ -2,8 +2,11 @@ uuid: 967ae223-18fd-42e6-b2ba-801f6c5626f9
 langcode: en
 status: true
 dependencies:
+  config:
+    - workflows.workflow.member_business
   module:
     - bann_members
+    - content_moderation
 _core:
   default_config_hash: SfMWD3I8hCcHe7uumkDXd8V4rGBS0xm_Te6025QOWUI
 id: member
@@ -12,3 +15,5 @@ weight: 3
 is_admin: false
 permissions:
   - 'edit linked member business'
+  - 'use member_business transition create_draft'
+  - 'use member_business transition submit'

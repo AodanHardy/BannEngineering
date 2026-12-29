@@ -1,3 +1,6 @@
 edit linked member business:
   title: 'Edit the linked member business'
   description: 'Edit permitted fields on the member business linked to this account.'
+review member businesses:
+  title: 'Review member business submissions'
+  description: 'View and review pending member business revisions.'

@@ -5,3 +5,24 @@ bann_members.my_business:
     _title: 'My business'
   requirements:
     _permission: 'edit linked member business'
+
+bann_members.reviews:
+  path: '/member-reviews'
+  defaults:
+    _controller: '\Drupal\bann_members\Controller\MemberReviewController::listing'
+    _title: 'Member business reviews'
+  requirements:
+    _permission: 'review member businesses'
+
+bann_members.review:
+  path: '/member-reviews/{node}/{revision}'
+  defaults:
+    _controller: '\Drupal\bann_members\Controller\MemberReviewController::review'
+    _title: 'Review member business'
+  requirements:
+    _custom_access: '\Drupal\bann_members\Controller\MemberReviewController::access'
+    revision: '\d+'
+  options:
+    parameters:
+      node:
+        type: entity:node

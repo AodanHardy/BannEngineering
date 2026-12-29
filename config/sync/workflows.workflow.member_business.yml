@@ -1,0 +1,54 @@
+uuid: d82c1f78-ca6c-4a5c-897e-7348021b4f1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.member_business
+  module:
+    - content_moderation
+id: member_business
+label: 'Member Business review'
+type: content_moderation
+type_settings:
+  states:
+    draft:
+      label: Draft
+      weight: 0
+      published: false
+      default_revision: false
+    needs_review:
+      label: 'Needs review'
+      weight: 1
+      published: false
+      default_revision: false
+    published:
+      label: Published
+      weight: 2
+      published: true
+      default_revision: true
+  transitions:
+    create_draft:
+      label: 'Save draft'
+      from:
+        - draft
+        - needs_review
+        - published
+      to: draft
+      weight: 0
+    publish:
+      label: Publish
+      from:
+        - needs_review
+      to: published
+      weight: 2
+    submit:
+      label: 'Submit for review'
+      from:
+        - draft
+        - published
+      to: needs_review
+      weight: 1
+  entity_types:
+    node:
+      - member_business
+  default_moderation_state: draft

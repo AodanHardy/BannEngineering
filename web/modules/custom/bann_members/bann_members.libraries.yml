@@ -1,0 +1,4 @@
+member_pages:
+  css:
+    theme:
+      css/member-pages.css: {}

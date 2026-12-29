@@ -1,0 +1,48 @@
+.bann-member-page {
+  width: min(100% - 2rem, 72rem);
+  margin: 2rem auto 3rem;
+  color: var(--primary, #17324d);
+}
+
+.bann-member-page h2 {
+  margin-bottom: 0.75rem;
+}
+
+.bann-member-page p {
+  margin: 1rem 0;
+  line-height: 1.6;
+}
+
+.bann-member-page__status {
+  font-weight: 700;
+}
+
+.bann-member-page__button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.35rem;
+  background: var(--secondary, #087f80);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bann-member-page__button:hover,
+.bann-member-page__button:focus-visible {
+  background: var(--primary, #17324d);
+  color: #fff;
+}
+
+.bann-member-page__table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.bann-member-page__table th,
+.bann-member-page__table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border, #ccc);
+  text-align: left;
+}

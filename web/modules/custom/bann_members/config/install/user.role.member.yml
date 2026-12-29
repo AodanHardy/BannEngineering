@@ -1,11 +1,16 @@
 langcode: en
 status: true
 dependencies:
+  config:
+    - workflows.workflow.member_business
   module:
     - bann_members
+    - content_moderation
 id: member
 label: Member
 weight: 3
 is_admin: false
 permissions:
   - 'edit linked member business'
+  - 'use member_business transition create_draft'
+  - 'use member_business transition submit'

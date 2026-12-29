@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.member_business
+    - workflows.workflow.member_business
+  module:
+    - bann_members
+    - content_moderation
+    - node
+id: network_staff
+label: 'Network staff'
+weight: 4
+is_admin: false
+permissions:
+  - 'edit any member_business content'
+  - 'review member businesses'
+  - 'use member_business transition create_draft'
+  - 'use member_business transition publish'
+  - 'use member_business transition submit'

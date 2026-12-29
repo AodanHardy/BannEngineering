@@ -9,14 +9,18 @@ use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\file\FileInterface;
 use Drupal\node\NodeInterface;
 
 /**
  * Implements hook_node_access().
  */
 function bann_members_node_access(NodeInterface $node, $operation, AccountInterface $account): AccessResultInterface {
-  if ($operation !== 'update') {
+  $revision_view = $node->bundle() === 'member_business'
+    && ($operation === 'view revision' || ($operation === 'view' && !$node->isDefaultRevision()));
+  if ($operation !== 'update' && !$revision_view) {
     return AccessResult::neutral();
   }
   if (!in_array('member', $account->getRoles(), TRUE) || $account->hasPermission('administer nodes')) {
@@ -25,16 +29,33 @@ function bann_members_node_access(NodeInterface $node, $operation, AccountInterf
 
   $user = \Drupal::entityTypeManager()->getStorage('user')->load($account->id());
   $linked_id = $user?->get('field_member_business')->target_id;
-  $allowed = $account->hasPermission('edit linked member business')
+  $linked = $account->hasPermission('edit linked member business')
     && $node->bundle() === 'member_business'
     && $linked_id !== NULL
     && (string) $linked_id === (string) $node->id();
-  $result = $allowed ? AccessResult::allowed() : AccessResult::forbidden();
+  $result = !$linked
+    ? AccessResult::forbidden()
+    : ($operation === 'update' ? AccessResult::allowed() : AccessResult::neutral());
   $result->cachePerUser()->cachePerPermissions()->addCacheableDependency($node);
   if ($user) {
     $result->addCacheableDependency($user);
   }
   return $result;
+}
+
+/**
+ * Implements hook_file_access().
+ */
+function bann_members_file_access(FileInterface $file, $operation, AccountInterface $account): AccessResultInterface {
+  if (!in_array($operation, ['update', 'delete'], TRUE)) {
+    return AccessResult::neutral();
+  }
+  if (in_array('member', $account->getRoles(), TRUE) && !$account->hasPermission('administer nodes')) {
+    $usage = \Drupal::service('file.usage')->listUsage($file);
+    $result = !empty($usage['file']['media']) ? AccessResult::forbidden() : AccessResult::neutral();
+    return $result->cachePerUser()->addCacheableDependency($file)->setCacheMaxAge(0);
+  }
+  return AccessResult::neutral()->cachePerPermissions()->addCacheContexts(['user.roles:member']);
 }
 
 /**
@@ -67,6 +88,7 @@ function bann_members_entity_field_access($operation, FieldDefinitionInterface $
     $bundle = $node instanceof NodeInterface ? $node->bundle() : $field_definition->getTargetBundle();
     if ($bundle === NULL || $bundle === 'member_business') {
       $allowed_fields = [
+        'moderation_state',
         'field_main_image',
         'field_member_summary',
         'field_body',
@@ -84,4 +106,39 @@ function bann_members_entity_field_access($operation, FieldDefinitionInterface $
   }
 
   return AccessResult::neutral()->cachePerPermissions()->addCacheContexts(['user.roles:member']);
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function bann_members_form_node_member_business_edit_form_alter(array &$form, FormStateInterface $form_state): void {
+  if (isset($form['moderation_state'])) {
+    $form['moderation_state']['#description'] = \Drupal::currentUser()->hasPermission('review member businesses')
+      ? t('Choose Draft to return or save changes, Needs review to submit changes, or Published to approve a submission.')
+      : t('Choose Draft to save privately, or Needs review to submit your changes.');
+  }
+  $form['actions']['submit']['#value'] = t('Save or submit');
+  $form['actions']['submit']['#submit'][] = 'bann_members_business_submit';
+}
+
+/**
+ * Redirects members after saving a moderated business.
+ */
+function bann_members_business_submit(array &$form, FormStateInterface $form_state): void {
+  $node = $form_state->getFormObject()->getEntity();
+  if ($node->get('moderation_state')->value === 'needs_review') {
+    \Drupal::messenger()->addStatus(t('Your changes have been submitted for review.'));
+  }
+  elseif ($node->get('moderation_state')->value === 'draft') {
+    \Drupal::messenger()->addStatus(t('Your changes have been saved as a draft.'));
+  }
+  elseif ($node->get('moderation_state')->value === 'published') {
+    \Drupal::messenger()->addStatus(t('The submitted changes have been published.'));
+  }
+  if (\Drupal::currentUser()->hasPermission('edit linked member business')) {
+    $form_state->setRedirect('bann_members.my_business');
+  }
+  elseif (\Drupal::currentUser()->hasPermission('review member businesses')) {
+    $form_state->setRedirect('bann_members.reviews');
+  }
 }

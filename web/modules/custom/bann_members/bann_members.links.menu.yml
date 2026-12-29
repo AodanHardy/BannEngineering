@@ -1,0 +1,14 @@
+bann_members.login_logout:
+  menu_name: main
+  class: Drupal\bann_members\Plugin\Menu\MemberLoginLogoutLink
+  weight: 90
+bann_members.my_business:
+  title: 'My business'
+  menu_name: main
+  route_name: bann_members.my_business
+  weight: 80
+bann_members.reviews:
+  title: 'Member reviews'
+  menu_name: main
+  route_name: bann_members.reviews
+  weight: 85

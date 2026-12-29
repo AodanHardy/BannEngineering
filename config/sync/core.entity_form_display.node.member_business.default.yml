@@ -14,7 +14,9 @@ dependencies:
     - field.field.node.member_business.field_town
     - field.field.node.member_business.field_website
     - node.type.member_business
+    - workflows.workflow.member_business
   module:
+    - content_moderation
     - link
     - media_library
     - path
@@ -103,6 +105,12 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 50
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

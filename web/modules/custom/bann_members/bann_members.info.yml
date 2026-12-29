@@ -4,6 +4,8 @@ description: Links member accounts to their business and restricts editing.
 package: Custom
 core_version_requirement: ^11
 dependencies:
+  - drupal:content_moderation
   - drupal:field
   - drupal:node
   - drupal:user
+  - drupal:workflows
